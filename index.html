@@ -1,0 +1,2516 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>For Miss J. ♡</title>
+
+  <!-- Inline SVG Favicon: Tiny Dark Cherry-Red Heart (#500B22) -->
+  <link
+    rel="icon"
+    type="image/svg+xml"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath fill='%23500B22' stroke='%23C5A46D' stroke-width='2.5' d='M32 54.5C29.8 52.7 10 38.6 10 23.2 10 14.9 16.5 9 23.8 9c4.4 0 8.2 2.4 8.2 6.2C32 11.4 35.8 9 40.2 9 47.5 9 54 14.9 54 23.2 54 38.6 34.2 52.7 32 54.5z'/%3E%3C/svg%3E"
+  />
+
+  <!-- Google Fonts: Cormorant Garamond, Playfair Display, Pinyon Script, Noto Serif Bengali, Noto Serif Devanagari, Lora -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Lora:ital,wght@0,400;0,500;0,600;1,400&family=Noto+Serif+Bengali:wght@400;500;600&family=Noto+Serif+Devanagari:wght@400;500;600&family=Pinyon+Script&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&display=swap"
+    rel="stylesheet"
+  />
+
+  <style>
+    /* ==========================================================================
+       DESIGN TOKENS & STRICT COLOUR PALETTE
+       ========================================================================== */
+    :root {
+      --cherry-dark: #500B22;
+      --burgundy-deep: #310812;
+      --cherry-wine: #741B38;
+      --cream-vintage: #FFF0DC;
+      --cream-soft: #F7E3CA;
+      --rose-dusty: #D6A0A8;
+      --gold-antique: #C5A46D;
+      --gold-soft: rgba(197, 164, 109, 0.45);
+      --gold-faint: rgba(197, 164, 109, 0.22);
+
+      --font-heading: 'Cormorant Garamond', Georgia, serif;
+      --font-title: 'Playfair Display', Georgia, serif;
+      --font-script: 'Pinyon Script', cursive;
+      --font-bengali: 'Noto Serif Bengali', serif;
+      --font-hindi: 'Noto Serif Devanagari', serif;
+      --font-letter: 'Lora', Georgia, serif;
+
+      --ease-cinematic: cubic-bezier(0.22, 1, 0.36, 1);
+      --shadow-deep: 0 24px 60px rgba(18, 2, 7, 0.65);
+      --shadow-card: 0 18px 48px rgba(18, 2, 7, 0.55);
+    }
+
+    /* ==========================================================================
+       RESET & BASE LAYOUT
+       ========================================================================== */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      font-size: 16px;
+      scroll-behavior: smooth;
+      overflow-x: hidden;
+      background-color: var(--burgundy-deep);
+    }
+
+    body {
+      min-height: 100vh;
+      min-height: 100dvh;
+      overflow-x: hidden;
+      background:
+        radial-gradient(circle at 20% 15%, rgba(116, 27, 56, 0.52) 0%, transparent 48%),
+        radial-gradient(circle at 82% 85%, rgba(116, 27, 56, 0.42) 0%, transparent 52%),
+        radial-gradient(ellipse at center, var(--cherry-dark) 0%, var(--burgundy-deep) 100%);
+      color: var(--cream-vintage);
+      font-family: var(--font-heading);
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      position: relative;
+    }
+
+    /* Subtle Vintage Film Grain & Paper Texture Overlay */
+    .film-grain {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 60;
+      opacity: 0.065;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+      mix-blend-mode: overlay;
+    }
+
+    /* Soft Vignette Frame around Viewport */
+    .vignette-overlay {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 5;
+      background: radial-gradient(circle at center, transparent 58%, rgba(20, 3, 8, 0.58) 100%);
+    }
+
+    /* Ambient Floating Petals & Sparkles Layer */
+    .ambient-layer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 8;
+    }
+
+    .floating-petal {
+      position: absolute;
+      top: -8%;
+      opacity: 0;
+      will-change: transform, opacity;
+      animation: driftPetal var(--dur, 16s) linear infinite;
+      animation-delay: var(--delay, 0s);
+    }
+
+    .floating-sparkle {
+      position: absolute;
+      width: var(--size, 7px);
+      height: var(--size, 7px);
+      opacity: 0;
+      will-change: transform, opacity;
+      animation: twinkleFloat var(--dur, 7s) ease-in-out infinite;
+      animation-delay: var(--delay, 0s);
+    }
+
+    @keyframes driftPetal {
+      0% {
+        transform: translate3d(0, -10vh, 0) rotate(0deg);
+        opacity: 0;
+      }
+      12% {
+        opacity: var(--max-op, 0.55);
+      }
+      50% {
+        transform: translate3d(var(--sway, 36px), 48vh, 0) rotate(135deg);
+      }
+      88% {
+        opacity: var(--max-op, 0.55);
+      }
+      100% {
+        transform: translate3d(calc(var(--sway, 36px) * -0.6), 112vh, 0) rotate(290deg);
+        opacity: 0;
+      }
+    }
+
+    @keyframes twinkleFloat {
+      0%, 100% {
+        opacity: 0;
+        transform: translateY(0) scale(0.65);
+      }
+      50% {
+        opacity: 0.72;
+        transform: translateY(-10px) scale(1.1);
+      }
+    }
+
+    /* Celebration Layer for Page 3 Letter Reveal */
+    .celebration-layer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 45;
+    }
+
+    .celebration-particle {
+      position: absolute;
+      top: -5%;
+      opacity: 0;
+      animation: celebrationDrift var(--dur, 9s) var(--ease-cinematic) forwards;
+      animation-delay: var(--delay, 0s);
+    }
+
+    @keyframes celebrationDrift {
+      0% {
+        opacity: 0;
+        transform: translate3d(0, 0, 0) rotate(0deg) scale(0.7);
+      }
+      15% {
+        opacity: 0.85;
+      }
+      80% {
+        opacity: 0.75;
+      }
+      100% {
+        opacity: 0;
+        transform: translate3d(var(--dx, 40px), 108vh, 0) rotate(var(--rot, 240deg)) scale(1);
+      }
+    }
+
+    /* ==========================================================================
+       OPTIONAL MUSIC CONTROL (ONLY SHOWN WHEN SITE_CONFIG.musicUrl IS SET)
+       ========================================================================== */
+    .music-toggle {
+      position: fixed;
+      top: 16px;
+      right: 16px;
+      z-index: 80;
+      display: none;
+      align-items: center;
+      gap: 7px;
+      padding: 9px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--gold-soft);
+      background: rgba(49, 8, 18, 0.78);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      color: var(--cream-vintage);
+      font-family: var(--font-heading);
+      font-size: 0.88rem;
+      letter-spacing: 0.04em;
+      cursor: pointer;
+      transition: transform 0.3s var(--ease-cinematic), border-color 0.3s ease, background 0.3s ease;
+      box-shadow: 0 6px 20px rgba(15, 2, 6, 0.4);
+    }
+
+    .music-toggle.is-available {
+      display: inline-flex;
+    }
+
+    .music-toggle:hover,
+    .music-toggle:focus-visible {
+      border-color: var(--gold-antique);
+      background: rgba(80, 11, 34, 0.9);
+      transform: translateY(-1px);
+      outline: none;
+    }
+
+    .music-bars {
+      display: inline-flex;
+      align-items: flex-end;
+      gap: 2px;
+      height: 12px;
+      width: 12px;
+    }
+
+    .music-bars span {
+      display: block;
+      width: 2px;
+      height: 4px;
+      background: var(--gold-antique);
+      border-radius: 2px;
+      transition: height 0.25s ease;
+    }
+
+    .music-toggle.is-playing .music-bars span {
+      animation: musicPulse 1.1s ease-in-out infinite;
+    }
+
+    .music-toggle.is-playing .music-bars span:nth-child(2) {
+      animation-delay: 0.2s;
+    }
+
+    .music-toggle.is-playing .music-bars span:nth-child(3) {
+      animation-delay: 0.45s;
+    }
+
+    @keyframes musicPulse {
+      0%, 100% { height: 4px; }
+      50% { height: 12px; }
+    }
+
+    /* ==========================================================================
+       PAGE TRANSITION SYSTEM (3 PAGES)
+       ========================================================================== */
+    .page-screen {
+      display: none;
+      opacity: 0;
+      min-height: 100vh;
+      min-height: 100dvh;
+      width: 100%;
+      position: relative;
+      z-index: 12;
+      transition: opacity 0.85s var(--ease-cinematic);
+    }
+
+    .page-screen.is-active {
+      display: flex;
+    }
+
+    .page-screen.is-visible {
+      opacity: 1;
+    }
+
+    /* Shared Ornamental Corner Artwork */
+    .corner-art {
+      position: absolute;
+      pointer-events: none;
+      z-index: 2;
+      opacity: 0.88;
+    }
+
+    .corner-art--tl { top: 0; left: 0; width: clamp(120px, 22vw, 250px); }
+    .corner-art--tr { top: 0; right: 0; width: clamp(120px, 22vw, 250px); transform: scaleX(-1); }
+    .corner-art--bl { bottom: 0; left: 0; width: clamp(120px, 22vw, 250px); transform: scaleY(-1); }
+    .corner-art--br { bottom: 0; right: 0; width: clamp(120px, 22vw, 250px); transform: scale(-1); }
+
+    /* ==========================================================================
+       PAGE ONE — THE INVITATION
+       ========================================================================== */
+    #page-one {
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: clamp(24px, 5vw, 56px);
+      cursor: pointer;
+      user-select: none;
+      -webkit-tap-highlight-color: transparent;
+      overflow: hidden;
+    }
+
+    .p1-outer-frame {
+      position: absolute;
+      inset: clamp(14px, 3vw, 32px);
+      border: 1px solid var(--gold-faint);
+      border-radius: 18px;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .p1-outer-frame::before {
+      content: "";
+      position: absolute;
+      inset: 7px;
+      border: 1px dashed rgba(214, 160, 168, 0.22);
+      border-radius: 13px;
+    }
+
+    .p1-stamp {
+      position: absolute;
+      top: clamp(26px, 5vw, 52px);
+      left: clamp(26px, 5vw, 52px);
+      width: clamp(78px, 11.5vw, 102px);
+      opacity: 0.84;
+      transform: rotate(-7deg);
+      pointer-events: none;
+      z-index: 3;
+      filter: drop-shadow(0 6px 14px rgba(15, 2, 6, 0.45));
+    }
+
+    .p1-cherries-deco {
+      position: absolute;
+      bottom: clamp(26px, 5vw, 52px);
+      right: clamp(26px, 5vw, 54px);
+      width: clamp(64px, 10vw, 92px);
+      opacity: 0.78;
+      transform: rotate(8deg);
+      pointer-events: none;
+      z-index: 3;
+    }
+
+    .p1-content {
+      position: relative;
+      z-index: 4;
+      text-align: center;
+      max-width: 720px;
+      padding: clamp(24px, 4vw, 44px);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .p1-ornament-top {
+      width: clamp(110px, 24vw, 175px);
+      opacity: 0;
+      animation: cinemaFadeUp 1.3s var(--ease-cinematic) 0.2s forwards;
+    }
+
+    .p1-greeting {
+      font-family: var(--font-bengali);
+      font-size: clamp(2.05rem, 6.2vw, 3.85rem);
+      font-weight: 500;
+      line-height: 1.42;
+      color: var(--cream-vintage);
+      letter-spacing: 0.01em;
+      text-shadow: 0 4px 26px rgba(15, 2, 6, 0.65), 0 0 18px rgba(197, 164, 109, 0.16);
+      opacity: 0;
+      animation: cinemaFadeUp 1.45s var(--ease-cinematic) 0.55s forwards;
+    }
+
+    .p1-heart {
+      width: 26px;
+      height: 26px;
+      margin: 4px 0 8px;
+      opacity: 0;
+      animation: cinemaFadeUp 1.3s var(--ease-cinematic) 1.05s forwards, heartBreathe 3.4s ease-in-out 2.3s infinite;
+    }
+
+    .p1-continue {
+      font-family: var(--font-heading);
+      font-style: italic;
+      font-size: clamp(1.05rem, 2.6vw, 1.32rem);
+      letter-spacing: 0.08em;
+      color: var(--rose-dusty);
+      opacity: 0;
+      animation: cinemaFadeUp 1.35s var(--ease-cinematic) 1.45s forwards, subtlePulseText 3.2s ease-in-out 2.8s infinite;
+    }
+
+    @keyframes cinemaFadeUp {
+      0% {
+        opacity: 0;
+        transform: translateY(18px);
+      }
+      100% {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes heartBreathe {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.14); }
+    }
+
+    @keyframes subtlePulseText {
+      0%, 100% { opacity: 0.72; }
+      50% { opacity: 1; }
+    }
+
+    /* ==========================================================================
+       PAGE TWO — A LITTLE POETRY IN EVERYTHING YOU ARE
+       ========================================================================== */
+    #page-two {
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start;
+      padding: clamp(28px, 5vw, 56px) clamp(16px, 4vw, 36px) 64px;
+      position: relative;
+    }
+
+    .p2-container {
+      width: 100%;
+      max-width: 780px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      position: relative;
+      z-index: 4;
+    }
+
+    .p2-header {
+      text-align: center;
+      margin-bottom: clamp(20px, 3.6vw, 34px);
+      max-width: 600px;
+    }
+
+    .p2-eyebrow {
+      font-family: var(--font-script);
+      font-size: clamp(1.45rem, 3.5vw, 1.9rem);
+      color: var(--gold-antique);
+      margin-bottom: 4px;
+      letter-spacing: 0.02em;
+    }
+
+    .p2-title {
+      font-family: var(--font-title);
+      font-weight: 400;
+      font-size: clamp(1.65rem, 4.4vw, 2.6rem);
+      line-height: 1.25;
+      color: var(--cream-vintage);
+      text-shadow: 0 3px 18px rgba(18, 2, 7, 0.55);
+      margin-bottom: 10px;
+    }
+
+    .p2-subtitle {
+      font-family: var(--font-heading);
+      font-style: italic;
+      font-size: clamp(1.05rem, 2.5vw, 1.28rem);
+      color: var(--rose-dusty);
+      letter-spacing: 0.03em;
+    }
+
+    /* Vintage Scrapbook Photograph Frame */
+    .scrapbook-frame {
+      position: relative;
+      width: 100%;
+      max-width: 470px;
+      padding: clamp(12px, 2.4vw, 20px);
+      background: linear-gradient(155deg, #FFF5E7 0%, var(--cream-vintage) 55%, #F2DEC3 100%);
+      border-radius: 14px;
+      box-shadow:
+        0 26px 64px rgba(15, 2, 6, 0.72),
+        0 0 0 1px rgba(197, 164, 109, 0.55),
+        inset 0 0 28px rgba(80, 11, 34, 0.08);
+    }
+
+    /* Delicate Lace Edge Accent around Scrapbook Frame */
+    .scrapbook-frame::before {
+      content: "";
+      position: absolute;
+      inset: -7px;
+      border-radius: 20px;
+      border: 2px dotted rgba(255, 240, 220, 0.34);
+      pointer-events: none;
+    }
+
+    /* Antique Gold Inner Mat Border */
+    .scrapbook-mat {
+      position: relative;
+      border: 1.5px solid var(--gold-antique);
+      border-radius: 8px;
+      padding: 6px;
+      background: rgba(80, 11, 34, 0.04);
+    }
+
+    /* Vintage Masking Tape Strips on Top Corners */
+    .washi-tape {
+      position: absolute;
+      width: 72px;
+      height: 22px;
+      background: rgba(214, 160, 168, 0.42);
+      border-left: 1px dashed rgba(255, 240, 220, 0.5);
+      border-right: 1px dashed rgba(255, 240, 220, 0.5);
+      box-shadow: 0 2px 6px rgba(25, 4, 11, 0.22);
+      pointer-events: none;
+      z-index: 6;
+    }
+
+    .washi-tape--left {
+      top: -8px;
+      left: -14px;
+      transform: rotate(-28deg);
+    }
+
+    .washi-tape--right {
+      top: -8px;
+      right: -14px;
+      transform: rotate(28deg);
+    }
+
+    /* Decorative Frame Corner Bow & Stamp */
+    .frame-deco-bow {
+      position: absolute;
+      bottom: -22px;
+      left: -18px;
+      width: 68px;
+      pointer-events: none;
+      z-index: 7;
+      filter: drop-shadow(0 5px 10px rgba(18, 2, 7, 0.42));
+    }
+
+    .frame-deco-stamp {
+      position: absolute;
+      bottom: -20px;
+      right: -18px;
+      width: 74px;
+      transform: rotate(10deg);
+      pointer-events: none;
+      z-index: 7;
+      filter: drop-shadow(0 5px 10px rgba(18, 2, 7, 0.42));
+    }
+
+    /* Discreet Zoom Toggle Button on Frame Corner */
+    .zoom-toggle-btn {
+      position: absolute;
+      top: 14px;
+      right: 14px;
+      z-index: 15;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 11px;
+      border-radius: 999px;
+      border: 1px solid rgba(197, 164, 109, 0.65);
+      background: rgba(49, 8, 18, 0.8);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      color: var(--cream-vintage);
+      font-family: var(--font-heading);
+      font-size: 0.82rem;
+      letter-spacing: 0.03em;
+      cursor: pointer;
+      transition: background 0.25s ease, transform 0.25s ease;
+      box-shadow: 0 4px 14px rgba(18, 2, 7, 0.35);
+    }
+
+    .zoom-toggle-btn:hover,
+    .zoom-toggle-btn:focus-visible {
+      background: var(--cherry-dark);
+      transform: scale(1.03);
+      outline: none;
+    }
+
+    /* Scrollable Viewport for Zoomed Portrait Interaction */
+    .photo-viewport {
+      position: relative;
+      width: 100%;
+      overflow: hidden;
+      border-radius: 6px;
+      background: #2A0812;
+      transition: max-height 0.4s ease;
+    }
+
+    .photo-viewport.is-zoomed {
+      overflow: auto;
+      -webkit-overflow-scrolling: touch;
+      max-height: 70vh;
+      cursor: grab;
+    }
+
+    /* Interactive Photo Stage (Hotspots anchored to exact % of image) */
+    .photo-stage {
+      position: relative;
+      display: inline-block;
+      width: 100%;
+      vertical-align: top;
+      line-height: 0;
+      transition: width 0.45s var(--ease-cinematic);
+    }
+
+    .photo-viewport.is-zoomed .photo-stage {
+      width: 175%;
+    }
+
+    .portrait-image {
+      display: block;
+      width: 100%;
+      height: auto;
+      object-fit: contain;
+      user-select: none;
+      -webkit-user-drag: none;
+      border-radius: 4px;
+    }
+
+    /* Placeholder Portrait Container when photoUrl cannot load */
+    .portrait-placeholder {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 3 / 4;
+      background:
+        radial-gradient(circle at 50% 24%, rgba(255, 240, 220, 0.16) 0%, transparent 52%),
+        linear-gradient(180deg, #4B1023 0%, #370916 55%, #27060F 100%);
+      overflow: hidden;
+    }
+
+    .portrait-placeholder svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .placeholder-caption {
+      position: absolute;
+      bottom: 14px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 88%;
+      text-align: center;
+      padding: 10px 12px;
+      border-radius: 8px;
+      background: rgba(49, 8, 18, 0.86);
+      border: 1px dashed rgba(197, 164, 109, 0.55);
+      color: var(--cream-vintage);
+      font-family: var(--font-heading);
+      font-size: clamp(0.76rem, 2vw, 0.88rem);
+      line-height: 1.4;
+      letter-spacing: 0.02em;
+      z-index: 12;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .placeholder-upload-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 5px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--gold-soft);
+      background: rgba(116, 27, 56, 0.85);
+      color: var(--cream-vintage);
+      font-family: var(--font-heading);
+      font-size: 0.8rem;
+      letter-spacing: 0.03em;
+      cursor: pointer;
+      transition: background 0.25s ease, border-color 0.25s ease;
+    }
+
+    .placeholder-upload-btn:hover,
+    .placeholder-upload-btn:focus-visible {
+      background: var(--cherry-dark);
+      border-color: var(--gold-antique);
+      outline: none;
+    }
+
+    /* ==========================================================================
+       INTERACTIVE PHOTOGRAPH HOTSPOTS (SUBTLE 5.5PX PINPOINT / 11PX HEART)
+       ========================================================================== */
+    .hotspot-layer {
+      position: absolute;
+      inset: 0;
+      z-index: 10;
+    }
+
+    .hotspot-btn {
+      position: absolute;
+      transform: translate(-50%, -50%);
+      width: 32px;
+      height: 32px;
+      border: none;
+      background: transparent;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+      border-radius: 50%;
+      transition: transform 0.3s var(--ease-cinematic);
+    }
+
+    .hotspot-btn:hover,
+    .hotspot-btn:active,
+    .hotspot-btn:focus-visible {
+      transform: translate(-50%, -50%) scale(1.12);
+      outline: none;
+    }
+
+    .hotspot-btn:hover .hotspot-core,
+    .hotspot-btn:active .hotspot-core {
+      opacity: 0.95;
+      box-shadow:
+        0 0 6px rgba(255, 240, 220, 0.72),
+        0 0 12px rgba(197, 164, 109, 0.52);
+    }
+
+    .hotspot-btn:focus-visible .hotspot-core {
+      box-shadow: 0 0 0 2px rgba(255, 240, 220, 0.75), 0 0 10px var(--gold-antique);
+    }
+
+    /* Undiscovered State: Tiny 5.5px Translucent Pinpoint + Soft 11.5px Glow */
+    .hotspot-core {
+      position: relative;
+      width: 5.5px;
+      height: 5.5px;
+      border-radius: 50%;
+      opacity: 0.72;
+      background: radial-gradient(circle, rgba(255, 248, 235, 0.92) 0%, rgba(197, 164, 109, 0.8) 72%, rgba(197, 164, 109, 0.15) 100%);
+      box-shadow:
+        0 0 4px rgba(255, 240, 220, 0.45),
+        0 0 8px rgba(197, 164, 109, 0.3);
+      animation: hotspotBreathe 3.2s ease-in-out infinite;
+      transition: opacity 0.35s ease, transform 0.35s ease, box-shadow 0.35s ease;
+    }
+
+    .hotspot-core::after {
+      content: "";
+      position: absolute;
+      inset: -3px;
+      border-radius: 50%;
+      background: rgba(255, 240, 220, 0.25);
+      animation: hotspotRipple 3.2s ease-in-out infinite;
+    }
+
+    /* Discovered State: Transforms into a Delicate 11px Filled Heart */
+    .hotspot-heart {
+      position: absolute;
+      width: 11px;
+      height: 11px;
+      opacity: 0;
+      transform: scale(0.4);
+      transition: opacity 0.45s var(--ease-cinematic), transform 0.45s var(--ease-cinematic);
+      filter: drop-shadow(0 1px 3px rgba(20, 3, 8, 0.5));
+    }
+
+    .hotspot-btn.is-discovered .hotspot-core {
+      opacity: 0;
+      transform: scale(0.2);
+      animation: none;
+    }
+
+    .hotspot-btn.is-discovered .hotspot-heart {
+      opacity: 0.85;
+      transform: scale(1);
+    }
+
+    @keyframes hotspotBreathe {
+      0%, 100% {
+        transform: scale(0.92);
+        opacity: 0.62;
+      }
+      50% {
+        transform: scale(1.1);
+        opacity: 0.78;
+      }
+    }
+
+    @keyframes hotspotRipple {
+      0%, 100% {
+        transform: scale(0.85);
+        opacity: 0.25;
+      }
+      50% {
+        transform: scale(1.45);
+        opacity: 0.08;
+      }
+    }
+
+    /* Progress Indicator & Discreet Skip Option */
+    .p2-footer {
+      margin-top: 28px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 12px;
+      width: 100%;
+    }
+
+    .progress-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 18px;
+      border-radius: 999px;
+      background: rgba(49, 8, 18, 0.65);
+      border: 1px solid var(--gold-faint);
+      font-family: var(--font-heading);
+      font-size: 1.02rem;
+      letter-spacing: 0.04em;
+      color: var(--cream-vintage);
+    }
+
+    .discreet-skip-btn {
+      background: transparent;
+      border: none;
+      color: rgba(214, 160, 168, 0.62);
+      font-family: var(--font-heading);
+      font-style: italic;
+      font-size: 0.92rem;
+      letter-spacing: 0.04em;
+      cursor: pointer;
+      padding: 6px 12px;
+      border-bottom: 1px solid transparent;
+      transition: color 0.3s ease, border-color 0.3s ease;
+    }
+
+    .discreet-skip-btn:hover,
+    .discreet-skip-btn:focus-visible {
+      color: var(--cream-vintage);
+      border-bottom-color: var(--gold-soft);
+      outline: none;
+    }
+
+    .discreet-skip-btn.is-hidden {
+      display: none;
+    }
+
+    /* All 7 Discovered Completion Reveal */
+    .completion-reveal {
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      margin-top: 14px;
+      padding: 26px 24px;
+      max-width: 520px;
+      width: 100%;
+      border-radius: 16px;
+      background: linear-gradient(160deg, rgba(80, 11, 34, 0.78) 0%, rgba(49, 8, 18, 0.88) 100%);
+      border: 1px solid var(--gold-soft);
+      box-shadow: var(--shadow-card);
+      opacity: 0;
+      transform: translateY(16px);
+      transition: opacity 0.9s var(--ease-cinematic), transform 0.9s var(--ease-cinematic);
+    }
+
+    .completion-reveal.is-shown {
+      display: flex;
+    }
+
+    .completion-reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .completion-line-1 {
+      font-family: var(--font-title);
+      font-style: italic;
+      font-size: clamp(1.22rem, 3.2vw, 1.58rem);
+      color: var(--cream-vintage);
+      line-height: 1.4;
+    }
+
+    .completion-line-2 {
+      font-family: var(--font-heading);
+      font-size: clamp(1.04rem, 2.5vw, 1.2rem);
+      color: var(--rose-dusty);
+      margin-bottom: 10px;
+    }
+
+    .btn-continue-vintage {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 13px 30px;
+      border-radius: 999px;
+      border: 1px solid var(--gold-antique);
+      background: linear-gradient(135deg, var(--cream-vintage) 0%, #F4DEC1 100%);
+      color: var(--cherry-dark);
+      font-family: var(--font-title);
+      font-size: 1rem;
+      font-weight: 500;
+      letter-spacing: 0.04em;
+      cursor: pointer;
+      box-shadow: 0 10px 26px rgba(18, 2, 7, 0.48);
+      transition: transform 0.35s var(--ease-cinematic), box-shadow 0.35s ease, background 0.3s ease;
+    }
+
+    .btn-continue-vintage:hover,
+    .btn-continue-vintage:focus-visible {
+      transform: translateY(-2px);
+      box-shadow: 0 14px 32px rgba(18, 2, 7, 0.62), 0 0 18px rgba(197, 164, 109, 0.35);
+      outline: none;
+    }
+
+    /* ==========================================================================
+       FLOATING VINTAGE POETRY CARD MODAL
+       ========================================================================== */
+    .poetry-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 90;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      background: rgba(20, 3, 8, 0.72);
+      backdrop-filter: blur(5px);
+      -webkit-backdrop-filter: blur(5px);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.42s var(--ease-cinematic);
+    }
+
+    .poetry-backdrop.is-open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .poetry-card {
+      position: relative;
+      width: 100%;
+      max-width: 480px;
+      max-height: 82vh;
+      overflow-y: auto;
+      padding: clamp(28px, 5vw, 40px) clamp(24px, 5vw, 36px);
+      border-radius: 14px;
+      background:
+        radial-gradient(circle at top right, rgba(214, 160, 168, 0.14), transparent 55%),
+        linear-gradient(165deg, #FFF7EB 0%, var(--cream-vintage) 62%, #F5E1C6 100%);
+      color: var(--cherry-dark);
+      border: 1.5px solid var(--gold-antique);
+      box-shadow:
+        0 28px 70px rgba(12, 2, 5, 0.75),
+        inset 0 0 0 6px var(--cream-vintage),
+        inset 0 0 0 7px rgba(197, 164, 109, 0.42);
+      text-align: center;
+      transform-origin: center top;
+      transform: translateY(18px) scale(0.94) rotateX(12deg);
+      opacity: 0;
+      transition: transform 0.55s var(--ease-cinematic), opacity 0.45s var(--ease-cinematic);
+    }
+
+    .poetry-backdrop.is-open .poetry-card {
+      transform: translateY(0) scale(1) rotateX(0deg);
+      opacity: 1;
+    }
+
+    .poetry-close-btn {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 1px solid rgba(80, 11, 34, 0.22);
+      background: rgba(255, 240, 220, 0.85);
+      color: var(--cherry-dark);
+      font-size: 1.25rem;
+      line-height: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: background 0.25s ease, transform 0.25s ease;
+    }
+
+    .poetry-close-btn:hover,
+    .poetry-close-btn:focus-visible {
+      background: var(--cherry-dark);
+      color: var(--cream-vintage);
+      transform: rotate(90deg);
+      outline: none;
+    }
+
+    .poetry-card-floral {
+      width: 96px;
+      margin: 0 auto 10px;
+      display: block;
+      opacity: 0.85;
+    }
+
+    .poetry-feature-tag {
+      font-family: var(--font-script);
+      font-size: clamp(1.85rem, 4.6vw, 2.35rem);
+      letter-spacing: 0.02em;
+      color: var(--cherry-wine);
+      margin-bottom: 12px;
+      line-height: 1.2;
+    }
+
+    .poetry-shayari-text {
+      font-family: var(--font-letter), var(--font-hindi), Georgia, serif;
+      font-size: clamp(0.98rem, 2.7vw, 1.08rem);
+      line-height: 1.85;
+      color: var(--cherry-dark);
+      white-space: pre-line;
+      word-break: break-word;
+      margin: 6px 0 18px;
+    }
+
+    .poetry-card-heart {
+      font-size: 1.05rem;
+      color: var(--cherry-wine);
+      opacity: 0.8;
+    }
+
+    /* ==========================================================================
+       PAGE THREE — A LETTER, JUST FOR YOU
+       ========================================================================== */
+    #page-three {
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start;
+      padding: clamp(32px, 5vw, 58px) clamp(16px, 4vw, 32px) 60px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* Curated Vintage Scrapbook Decorations on Page 3 */
+    .p3-cake-left {
+      position: absolute;
+      bottom: clamp(18px, 4vw, 44px);
+      left: clamp(8px, 3vw, 40px);
+      width: clamp(92px, 15vw, 158px);
+      opacity: 0.78;
+      pointer-events: none;
+      z-index: 2;
+      filter: drop-shadow(0 8px 18px rgba(15, 2, 6, 0.45));
+    }
+
+    .p3-cake-right {
+      position: absolute;
+      top: clamp(72px, 12vw, 128px);
+      right: clamp(10px, 3vw, 44px);
+      width: clamp(82px, 13vw, 138px);
+      opacity: 0.72;
+      transform: rotate(6deg);
+      pointer-events: none;
+      z-index: 2;
+      filter: drop-shadow(0 8px 18px rgba(15, 2, 6, 0.45));
+    }
+
+    .p3-lace-top {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 22px;
+      opacity: 0.24;
+      pointer-events: none;
+      z-index: 2;
+      background-image: radial-gradient(circle at 12px 0, transparent 7px, var(--cream-vintage) 7.5px, var(--cream-vintage) 9.5px, transparent 10px);
+      background-size: 24px 22px;
+      background-repeat: repeat-x;
+    }
+
+    .p3-content {
+      position: relative;
+      z-index: 5;
+      width: 100%;
+      max-width: 720px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .p3-heading {
+      text-align: center;
+      margin-bottom: clamp(26px, 4.5vw, 44px);
+    }
+
+    .p3-heading-main {
+      font-family: var(--font-title);
+      font-weight: 400;
+      font-size: clamp(1.9rem, 5.4vw, 3.25rem);
+      line-height: 1.25;
+      color: var(--cream-vintage);
+      text-shadow: 0 4px 24px rgba(15, 2, 6, 0.65);
+    }
+
+    .p3-heading-script {
+      font-family: var(--font-script);
+      font-size: clamp(2.4rem, 6.8vw, 4.1rem);
+      color: var(--gold-antique);
+      font-weight: 400;
+      display: inline-block;
+      margin-left: 6px;
+    }
+
+    /* Interactive Vintage Envelope Stage */
+    .envelope-stage {
+      width: 100%;
+      max-width: 440px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      margin: 10px 0 24px;
+      transition: opacity 0.7s var(--ease-cinematic), transform 0.7s var(--ease-cinematic), max-height 0.8s var(--ease-cinematic);
+    }
+
+    .envelope-stage.is-minimized {
+      opacity: 0;
+      transform: translateY(-18px) scale(0.92);
+      max-height: 0;
+      margin: 0;
+      overflow: hidden;
+      pointer-events: none;
+    }
+
+    .envelope-btn {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 1.48 / 1;
+      border: none;
+      background: transparent;
+      cursor: pointer;
+      perspective: 1100px;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+      transition: transform 0.45s var(--ease-cinematic);
+    }
+
+    .envelope-btn:hover,
+    .envelope-btn:focus-visible {
+      transform: translateY(-4px);
+      outline: none;
+    }
+
+    .envelope-body {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      border-radius: 10px;
+      background: linear-gradient(155deg, #FFF6E8 0%, var(--cream-vintage) 58%, #EED6B8 100%);
+      box-shadow:
+        0 24px 55px rgba(14, 2, 6, 0.68),
+        0 0 0 1px rgba(197, 164, 109, 0.55),
+        inset 0 0 36px rgba(80, 11, 34, 0.08);
+      overflow: visible;
+    }
+
+    /* Envelope Inner Pocket Folds */
+    .envelope-pocket {
+      position: absolute;
+      inset: 0;
+      border-radius: 10px;
+      overflow: hidden;
+      pointer-events: none;
+    }
+
+    .envelope-pocket::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(33deg, rgba(197, 164, 109, 0.16) 49.5%, transparent 50%),
+        linear-gradient(-33deg, rgba(197, 164, 109, 0.16) 49.5%, transparent 50%);
+    }
+
+    .envelope-pocket::after {
+      content: "";
+      position: absolute;
+      inset: 9px;
+      border: 1px solid rgba(197, 164, 109, 0.35);
+      border-radius: 6px;
+    }
+
+    /* Envelope Top Triangular Flap (3D Unfolding) */
+    .envelope-flap {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 56%;
+      transform-origin: top center;
+      transform: rotateX(0deg);
+      transition: transform 1.05s var(--ease-cinematic);
+      z-index: 6;
+      filter: drop-shadow(0 6px 10px rgba(49, 8, 18, 0.18));
+    }
+
+    .envelope-btn.is-opening .envelope-flap {
+      transform: rotateX(175deg);
+    }
+
+    /* Envelope Letter Peek Sheet */
+    .envelope-letter-peek {
+      position: absolute;
+      left: 7%;
+      right: 7%;
+      bottom: 8%;
+      height: 76%;
+      border-radius: 6px;
+      background: #FFF9F0;
+      border: 1px solid rgba(197, 164, 109, 0.45);
+      box-shadow: 0 -4px 16px rgba(49, 8, 18, 0.14);
+      transform: translateY(0);
+      opacity: 0;
+      transition: transform 0.95s var(--ease-cinematic) 0.42s, opacity 0.55s ease 0.35s;
+      z-index: 4;
+    }
+
+    .envelope-btn.is-opening .envelope-letter-peek {
+      opacity: 1;
+      transform: translateY(-44%);
+    }
+
+    /* Delicate Rose & Ribbon on Envelope */
+    .envelope-rose-deco {
+      position: absolute;
+      top: 12px;
+      left: 14px;
+      width: 52px;
+      opacity: 0.85;
+      z-index: 7;
+      pointer-events: none;
+    }
+
+    .envelope-ribbon-deco {
+      position: absolute;
+      bottom: 12px;
+      right: 14px;
+      width: 54px;
+      opacity: 0.82;
+      z-index: 7;
+      pointer-events: none;
+    }
+
+    /* Wax Heart Seal */
+    .wax-seal {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -44%) scale(1);
+      width: 60px;
+      height: 60px;
+      z-index: 9;
+      transition: transform 0.65s var(--ease-cinematic), opacity 0.55s ease;
+      filter: drop-shadow(0 6px 12px rgba(28, 4, 10, 0.48));
+    }
+
+    .envelope-btn.is-opening .wax-seal {
+      transform: translate(-50%, -44%) scale(1.25) rotate(-14deg);
+      opacity: 0;
+    }
+
+    .envelope-inscription {
+      position: absolute;
+      bottom: 16%;
+      left: 0;
+      right: 0;
+      text-align: center;
+      font-family: var(--font-script);
+      font-size: clamp(1.42rem, 3.8vw, 1.85rem);
+      color: var(--cherry-dark);
+      z-index: 7;
+      pointer-events: none;
+      letter-spacing: 0.02em;
+    }
+
+    .envelope-prompt {
+      margin-top: 18px;
+      font-family: var(--font-heading);
+      font-style: italic;
+      font-size: 1.12rem;
+      letter-spacing: 0.06em;
+      color: var(--rose-dusty);
+      animation: subtlePulseText 3s ease-in-out infinite;
+    }
+
+    /* Revealed Birthday Letter Stationery */
+    .letter-wrapper {
+      display: none;
+      width: 100%;
+      max-width: 640px;
+      opacity: 0;
+      transform: translateY(28px) scale(0.97);
+      transition: opacity 1.1s var(--ease-cinematic), transform 1.1s var(--ease-cinematic);
+    }
+
+    .letter-wrapper.is-shown {
+      display: block;
+    }
+
+    .letter-wrapper.is-visible {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+
+    .letter-paper {
+      position: relative;
+      width: 100%;
+      padding: clamp(30px, 6vw, 56px) clamp(24px, 5.5vw, 52px);
+      border-radius: 14px;
+      background:
+        radial-gradient(circle at 12% 10%, rgba(214, 160, 168, 0.14), transparent 46%),
+        radial-gradient(circle at 88% 92%, rgba(197, 164, 109, 0.14), transparent 48%),
+        linear-gradient(170deg, #FFF8ED 0%, var(--cream-vintage) 55%, #F4E0C5 100%);
+      color: var(--cherry-dark);
+      border: 1.5px solid var(--gold-antique);
+      box-shadow:
+        0 28px 72px rgba(14, 2, 6, 0.72),
+        inset 0 0 0 7px var(--cream-vintage),
+        inset 0 0 0 8px rgba(197, 164, 109, 0.36);
+    }
+
+    .letter-top-ornament {
+      width: 130px;
+      display: block;
+      margin: 0 auto 24px;
+      opacity: 0.85;
+    }
+
+    .letter-body {
+      font-family: var(--font-letter);
+      font-size: clamp(0.99rem, 2.5vw, 1.09rem);
+      line-height: 1.88;
+      color: var(--cherry-dark);
+      word-break: break-word;
+      text-align: left;
+      letter-spacing: 0.005em;
+    }
+
+    .letter-body p {
+      margin-bottom: 1.15em;
+    }
+
+    .letter-body p:last-child {
+      margin-bottom: 0;
+    }
+
+    .letter-body em {
+      font-style: italic;
+      color: var(--cherry-wine);
+    }
+
+    .letter-body strong {
+      font-weight: 600;
+      color: var(--cherry-dark);
+    }
+
+    .letter-signature {
+      margin-top: 28px;
+      padding-top: 16px;
+      border-top: 1px solid rgba(197, 164, 109, 0.32);
+      text-align: right;
+      font-family: var(--font-script);
+      font-size: clamp(1.8rem, 4.6vw, 2.35rem);
+      line-height: 1.32;
+      color: var(--cherry-wine);
+      white-space: pre-line;
+    }
+
+    .letter-bottom-seal {
+      display: flex;
+      justify-content: center;
+      margin-top: 24px;
+      opacity: 0.78;
+    }
+
+    /* Page Three Footer & Replay Option */
+    .p3-footer {
+      margin-top: clamp(34px, 6vw, 52px);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+      text-align: center;
+    }
+
+    .p3-made-for {
+      font-family: var(--font-heading);
+      font-style: italic;
+      font-size: 1.12rem;
+      letter-spacing: 0.05em;
+      color: var(--rose-dusty);
+    }
+
+    .replay-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 9px 20px;
+      border-radius: 999px;
+      border: 1px solid var(--gold-soft);
+      background: rgba(49, 8, 18, 0.58);
+      color: var(--cream-vintage);
+      font-family: var(--font-heading);
+      font-size: 0.96rem;
+      letter-spacing: 0.04em;
+      cursor: pointer;
+      transition: background 0.3s ease, border-color 0.3s ease, transform 0.3s ease;
+    }
+
+    .replay-btn:hover,
+    .replay-btn:focus-visible {
+      background: rgba(116, 27, 56, 0.75);
+      border-color: var(--gold-antique);
+      transform: translateY(-1px);
+      outline: none;
+    }
+
+    /* ==========================================================================
+       RESPONSIVE TUNING (MOBILE & TABLET)
+       ========================================================================== */
+    @media (max-width: 600px) {
+      .scrapbook-frame {
+        padding: 11px;
+      }
+
+      .hotspot-btn {
+        width: 28px;
+        height: 28px;
+      }
+
+      .frame-deco-bow {
+        width: 54px;
+        bottom: -16px;
+        left: -12px;
+      }
+
+      .frame-deco-stamp {
+        width: 62px;
+        bottom: -15px;
+        right: -12px;
+      }
+
+      .p3-cake-left {
+        width: 78px;
+        opacity: 0.55;
+      }
+
+      .p3-cake-right {
+        width: 72px;
+        opacity: 0.5;
+      }
+    }
+
+    /* ==========================================================================
+       ACCESSIBILITY — REDUCED MOTION PREFERENCES
+       ========================================================================== */
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+
+      .p1-ornament-top,
+      .p1-greeting,
+      .p1-heart,
+      .p1-continue {
+        opacity: 1 !important;
+        transform: none !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Film Grain, Vignette & Ambient Floating Layers -->
+  <div class="film-grain" aria-hidden="true"></div>
+  <div class="vignette-overlay" aria-hidden="true"></div>
+  <div class="ambient-layer" id="ambientLayer" aria-hidden="true"></div>
+  <div class="celebration-layer" id="celebrationLayer" aria-hidden="true"></div>
+
+  <!-- Optional Background Music Button (Hidden unless SITE_CONFIG.musicUrl is populated) -->
+  <button
+    type="button"
+    id="musicToggleBtn"
+    class="music-toggle"
+    aria-label="Toggle background music"
+    aria-pressed="false"
+  >
+    <span class="music-bars" aria-hidden="true">
+      <span></span><span></span><span></span>
+    </span>
+    <span id="musicToggleLabel">Play music</span>
+  </button>
+
+  <!-- ========================================================================
+       PAGE ONE — THE INVITATION
+       ======================================================================== -->
+  <section
+    id="page-one"
+    class="page-screen is-active is-visible"
+    role="button"
+    tabindex="0"
+    aria-label="Opening invitation. Click or tap anywhere to continue."
+  >
+    <div class="p1-outer-frame" aria-hidden="true"></div>
+
+    <!-- Corner Vintage Botanical Roses -->
+    <svg class="corner-art corner-art--tl" viewBox="0 0 220 220" fill="none" aria-hidden="true">
+      <path d="M12 12 C42 26, 70 52, 88 86 C64 78, 38 66, 18 44 Z" stroke="#C5A46D" stroke-width="1" fill="#741B38" fill-opacity="0.28" />
+      <path d="M10 92 C44 82, 74 96, 98 118" stroke="#C5A46D" stroke-width="1" stroke-opacity="0.65" />
+      <path d="M88 14 C84 44, 98 70, 122 92" stroke="#C5A46D" stroke-width="1" stroke-opacity="0.65" />
+      <circle cx="48" cy="48" r="18" fill="#741B38" fill-opacity="0.72" stroke="#D6A0A8" stroke-width="1" />
+      <path d="M48 36 C56 36, 60 44, 54 52 C48 58, 38 54, 38 46 C38 40, 44 38, 49 41 C52 43, 51 48, 47 48" stroke="#FFF0DC" stroke-width="1" stroke-opacity="0.75" fill="none" />
+      <circle cx="88" cy="36" r="7" fill="#500B22" stroke="#C5A46D" stroke-width="0.9" />
+      <circle cx="34" cy="92" r="8" fill="#500B22" stroke="#C5A46D" stroke-width="0.9" />
+      <path d="M138 22 Q156 30 170 20" stroke="#C5A46D" stroke-width="0.9" stroke-opacity="0.55" />
+    </svg>
+
+    <svg class="corner-art corner-art--tr" viewBox="0 0 220 220" fill="none" aria-hidden="true">
+      <path d="M12 12 C42 26, 70 52, 88 86 C64 78, 38 66, 18 44 Z" stroke="#C5A46D" stroke-width="1" fill="#741B38" fill-opacity="0.28" />
+      <path d="M10 92 C44 82, 74 96, 98 118" stroke="#C5A46D" stroke-width="1" stroke-opacity="0.65" />
+      <path d="M88 14 C84 44, 98 70, 122 92" stroke="#C5A46D" stroke-width="1" stroke-opacity="0.65" />
+      <circle cx="48" cy="48" r="18" fill="#741B38" fill-opacity="0.72" stroke="#D6A0A8" stroke-width="1" />
+      <path d="M48 36 C56 36, 60 44, 54 52 C48 58, 38 54, 38 46 C38 40, 44 38, 49 41 C52 43, 51 48, 47 48" stroke="#FFF0DC" stroke-width="1" stroke-opacity="0.75" fill="none" />
+      <circle cx="88" cy="36" r="7" fill="#500B22" stroke="#C5A46D" stroke-width="0.9" />
+      <circle cx="34" cy="92" r="8" fill="#500B22" stroke="#C5A46D" stroke-width="0.9" />
+    </svg>
+
+    <svg class="corner-art corner-art--bl" viewBox="0 0 220 220" fill="none" aria-hidden="true">
+      <path d="M12 12 C42 26, 70 52, 88 86 C64 78, 38 66, 18 44 Z" stroke="#C5A46D" stroke-width="1" fill="#741B38" fill-opacity="0.28" />
+      <path d="M10 92 C44 82, 74 96, 98 118" stroke="#C5A46D" stroke-width="1" stroke-opacity="0.65" />
+      <circle cx="48" cy="48" r="18" fill="#741B38" fill-opacity="0.72" stroke="#D6A0A8" stroke-width="1" />
+      <path d="M48 36 C56 36, 60 44, 54 52 C48 58, 38 54, 38 46 C38 40, 44 38, 49 41" stroke="#FFF0DC" stroke-width="1" stroke-opacity="0.75" fill="none" />
+      <circle cx="34" cy="92" r="8" fill="#500B22" stroke="#C5A46D" stroke-width="0.9" />
+    </svg>
+
+    <svg class="corner-art corner-art--br" viewBox="0 0 220 220" fill="none" aria-hidden="true">
+      <path d="M12 12 C42 26, 70 52, 88 86 C64 78, 38 66, 18 44 Z" stroke="#C5A46D" stroke-width="1" fill="#741B38" fill-opacity="0.28" />
+      <path d="M88 14 C84 44, 98 70, 122 92" stroke="#C5A46D" stroke-width="1" stroke-opacity="0.65" />
+      <circle cx="48" cy="48" r="18" fill="#741B38" fill-opacity="0.72" stroke="#D6A0A8" stroke-width="1" />
+      <path d="M48 36 C56 36, 60 44, 54 52 C48 58, 38 54, 38 46 C38 40, 44 38, 49 41" stroke="#FFF0DC" stroke-width="1" stroke-opacity="0.75" fill="none" />
+    </svg>
+
+    <!-- Vintage Postage Stamp ("FOR MISS / IRON DEFICIENT") -->
+    <svg class="p1-stamp" viewBox="0 0 110 132" fill="none" aria-hidden="true">
+      <rect x="4" y="4" width="102" height="124" rx="5" fill="#3B0A18" stroke="#C5A46D" stroke-width="2" stroke-dasharray="5 4" />
+      <rect x="11" y="11" width="88" height="110" rx="2.5" fill="#460C1E" stroke="#D6A0A8" stroke-width="0.9" stroke-opacity="0.55" />
+      <!-- Centered Vintage Heart Emblem -->
+      <path
+        d="M55 75.5C53 73.7 32.5 59.5 32.5 44.2 32.5 35.8 39.2 30 46.8 30c4.5 0 8.2 2.4 8.2 6.2C55 32.4 58.7 30 63.2 30 70.8 30 77.5 35.8 77.5 44.2 77.5 59.5 57 73.7 55 75.5z"
+        fill="#741B38"
+        stroke="#C5A46D"
+        stroke-width="1.4"
+      />
+      <circle cx="55" cy="47" r="10.5" stroke="#D6A0A8" stroke-width="0.7" stroke-opacity="0.55" />
+      <!-- Two-line Centered Vintage Serif Text -->
+      <text
+        x="55"
+        y="94.5"
+        text-anchor="middle"
+        font-family="'Cormorant Garamond', Georgia, serif"
+        font-size="8.4"
+        font-weight="600"
+        letter-spacing="1.35"
+        fill="#FFF0DC"
+      >FOR MISS</text>
+      <text
+        x="55"
+        y="107"
+        text-anchor="middle"
+        font-family="'Cormorant Garamond', Georgia, serif"
+        font-size="7.1"
+        font-weight="600"
+        letter-spacing="0.85"
+        fill="#C5A46D"
+      >IRON DEFICIENT</text>
+    </svg>
+
+    <!-- Hand-Drawn Vintage Cherries & Bow Accent -->
+    <svg class="p1-cherries-deco" viewBox="0 0 110 110" fill="none" aria-hidden="true">
+      <path d="M56 18 C48 40, 36 58, 34 74" stroke="#C5A46D" stroke-width="1.6" stroke-linecap="round" />
+      <path d="M56 18 C64 42, 74 58, 76 76" stroke="#C5A46D" stroke-width="1.6" stroke-linecap="round" />
+      <path d="M56 18 C70 10, 84 14, 86 24 C74 28, 62 24, 56 18 Z" fill="#500B22" stroke="#C5A46D" stroke-width="1.1" />
+      <circle cx="34" cy="80" r="14" fill="#741B38" stroke="#D6A0A8" stroke-width="1.2" />
+      <circle cx="76" cy="82" r="14" fill="#5E112A" stroke="#D6A0A8" stroke-width="1.2" />
+      <path d="M29 74 Q32 71 36 73" stroke="#FFF0DC" stroke-width="1.4" stroke-linecap="round" opacity="0.65" />
+      <path d="M71 76 Q74 73 78 75" stroke="#FFF0DC" stroke-width="1.4" stroke-linecap="round" opacity="0.65" />
+      <!-- Delicate Ribbon Bow -->
+      <path d="M56 26 C44 16, 34 24, 42 32 C48 36, 54 30, 56 26 Z" fill="#D6A0A8" fill-opacity="0.72" stroke="#FFF0DC" stroke-width="0.8" />
+      <path d="M56 26 C68 16, 78 24, 70 32 C64 36, 58 30, 56 26 Z" fill="#D6A0A8" fill-opacity="0.72" stroke="#FFF0DC" stroke-width="0.8" />
+      <circle cx="56" cy="26" r="2.6" fill="#C5A46D" />
+    </svg>
+
+    <!-- Centrepiece Invitation Typography -->
+    <div class="p1-content">
+      <svg class="p1-ornament-top" viewBox="0 0 180 32" fill="none" aria-hidden="true">
+        <path d="M8 16 H68 M112 16 H172" stroke="#C5A46D" stroke-width="0.9" stroke-opacity="0.6" />
+        <path d="M90 6 L94 14 L102 16 L94 18 L90 26 L86 18 L78 16 L86 14 Z" fill="#C5A46D" fill-opacity="0.85" />
+        <circle cx="72" cy="16" r="2" fill="#D6A0A8" />
+        <circle cx="108" cy="16" r="2" fill="#D6A0A8" />
+      </svg>
+
+      <h1 class="p1-greeting">হাই, মিস জয়ীতা ঢালী!</h1>
+
+      <svg class="p1-heart" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+        <path
+          d="M14 23.6C12.9 22.6 4 16.4 4 9.6 4 6.1 6.8 3.5 10.1 3.5c2 0 3.7 1.1 3.9 2.9.2-1.8 1.9-2.9 3.9-2.9 3.3 0 6.1 2.6 6.1 6.1 0 6.8-8.9 13-10 14z"
+          fill="#D6A0A8"
+          fill-opacity="0.85"
+          stroke="#C5A46D"
+          stroke-width="1"
+        />
+      </svg>
+
+      <p class="p1-continue">Click anywhere to continue ♡</p>
+    </div>
+  </section>
+
+  <!-- ========================================================================
+       PAGE TWO — A LITTLE POETRY IN EVERYTHING YOU ARE
+       ======================================================================== -->
+  <section id="page-two" class="page-screen" aria-label="Interactive portrait poetry">
+    <!-- Subtle Corner Botanical Accents -->
+    <svg class="corner-art corner-art--tl" viewBox="0 0 220 220" fill="none" aria-hidden="true">
+      <path d="M12 12 C42 26, 70 52, 88 86 C64 78, 38 66, 18 44 Z" stroke="#C5A46D" stroke-width="1" fill="#741B38" fill-opacity="0.22" />
+      <circle cx="46" cy="46" r="15" fill="#741B38" fill-opacity="0.55" stroke="#D6A0A8" stroke-width="0.9" />
+      <path d="M46 37 C52 37, 55 43, 50 49 C45 53, 38 50, 38 44" stroke="#FFF0DC" stroke-width="0.9" stroke-opacity="0.6" fill="none" />
+    </svg>
+    <svg class="corner-art corner-art--tr" viewBox="0 0 220 220" fill="none" aria-hidden="true">
+      <path d="M12 12 C42 26, 70 52, 88 86 C64 78, 38 66, 18 44 Z" stroke="#C5A46D" stroke-width="1" fill="#741B38" fill-opacity="0.22" />
+      <circle cx="46" cy="46" r="15" fill="#741B38" fill-opacity="0.55" stroke="#D6A0A8" stroke-width="0.9" />
+    </svg>
+
+    <div class="p2-container">
+      <header class="p2-header">
+        <p class="p2-eyebrow">In the Little Things, You.</p>
+        <h2 class="p2-title">A little poetry in everything you are.</h2>
+        <p class="p2-subtitle">Tap on the little things that make you, you. ♡</p>
+      </header>
+
+      <!-- Vintage Scrapbook Frame Holding Jayeeta's Original Portrait -->
+      <div class="scrapbook-frame">
+        <div class="washi-tape washi-tape--left" aria-hidden="true"></div>
+        <div class="washi-tape washi-tape--right" aria-hidden="true"></div>
+
+        <!-- Discreet Zoom Toggle for Comfortable Mobile Tapping -->
+        <button
+          type="button"
+          id="zoomToggleBtn"
+          class="zoom-toggle-btn"
+          aria-pressed="false"
+          aria-label="Zoom portrait in or out for easier tapping"
+        >
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <circle cx="11" cy="11" r="7"></circle>
+            <line x1="20" y1="20" x2="16.2" y2="16.2"></line>
+            <line id="zoomPlusVert" x1="11" y1="8" x2="11" y2="14"></line>
+            <line x1="8" y1="11" x2="14" y2="11"></line>
+          </svg>
+          <span id="zoomToggleText">Zoom in</span>
+        </button>
+
+        <div class="scrapbook-mat">
+          <div class="photo-viewport" id="photoViewport">
+            <div class="photo-stage" id="photoStage">
+              <!-- Portrait Image or Fallback -->
+              <div id="portraitContainer"></div>
+              <!-- Directly Interactive Facial & Body Feature Hotspots -->
+              <div class="hotspot-layer" id="hotspotLayer"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Satin Bow Decoration (Bottom-Left of Frame) -->
+        <svg class="frame-deco-bow" viewBox="0 0 90 70" fill="none" aria-hidden="true">
+          <path d="M45 30 C28 12, 8 18, 16 34 C22 44, 38 38, 45 30 Z" fill="#741B38" stroke="#C5A46D" stroke-width="1.2" />
+          <path d="M45 30 C62 12, 82 18, 74 34 C68 44, 52 38, 45 30 Z" fill="#741B38" stroke="#C5A46D" stroke-width="1.2" />
+          <path d="M43 32 C38 46, 30 56, 22 64" stroke="#D6A0A8" stroke-width="3.2" stroke-linecap="round" />
+          <path d="M47 32 C52 46, 60 56, 68 64" stroke="#D6A0A8" stroke-width="3.2" stroke-linecap="round" />
+          <circle cx="45" cy="30" r="5" fill="#C5A46D" stroke="#FFF0DC" stroke-width="0.9" />
+        </svg>
+
+        <!-- Matching Vintage Postage Stamp (Bottom-Right of Frame: "FOR MISS / IRON DEFICIENT") -->
+        <svg class="frame-deco-stamp" viewBox="0 0 110 132" fill="none" aria-hidden="true">
+          <rect x="4" y="4" width="102" height="124" rx="5" fill="#3B0A18" stroke="#C5A46D" stroke-width="2" stroke-dasharray="5 4" />
+          <rect x="11" y="11" width="88" height="110" rx="2.5" fill="#460C1E" stroke="#D6A0A8" stroke-width="0.9" stroke-opacity="0.55" />
+          <path
+            d="M55 75.5C53 73.7 32.5 59.5 32.5 44.2 32.5 35.8 39.2 30 46.8 30c4.5 0 8.2 2.4 8.2 6.2C55 32.4 58.7 30 63.2 30 70.8 30 77.5 35.8 77.5 44.2 77.5 59.5 57 73.7 55 75.5z"
+            fill="#741B38"
+            stroke="#C5A46D"
+            stroke-width="1.4"
+          />
+          <circle cx="55" cy="47" r="10.5" stroke="#D6A0A8" stroke-width="0.7" stroke-opacity="0.55" />
+          <text
+            x="55"
+            y="94.5"
+            text-anchor="middle"
+            font-family="'Cormorant Garamond', Georgia, serif"
+            font-size="8.4"
+            font-weight="600"
+            letter-spacing="1.35"
+            fill="#FFF0DC"
+          >FOR MISS</text>
+          <text
+            x="55"
+            y="107"
+            text-anchor="middle"
+            font-family="'Cormorant Garamond', Georgia, serif"
+            font-size="7.1"
+            font-weight="600"
+            letter-spacing="0.85"
+            fill="#C5A46D"
+          >IRON DEFICIENT</text>
+        </svg>
+      </div>
+
+      <!-- Discovery Progress, Discreet Skip & All-7 Completion Reveal -->
+      <div class="p2-footer">
+        <div class="progress-pill" id="progressIndicator" aria-live="polite">
+          0 of 7 little things discovered ♡
+        </div>
+
+        <button type="button" id="discreetSkipBtn" class="discreet-skip-btn">
+          or continue to your letter →
+        </button>
+
+        <div class="completion-reveal" id="completionReveal" aria-live="polite">
+          <p class="completion-line-1">Perhaps seven poems were never going to be enough...</p>
+          <p class="completion-line-2">There's still something I want to tell you. ♡</p>
+          <button type="button" id="toPageThreeBtn" class="btn-continue-vintage">
+            Click here to continue
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Floating Vintage Poetry Card Modal -->
+  <div
+    class="poetry-backdrop"
+    id="poetryBackdrop"
+    role="dialog"
+    aria-modal="true"
+    aria-hidden="true"
+    aria-labelledby="poetryFeatureTag"
+  >
+    <article class="poetry-card">
+      <button type="button" class="poetry-close-btn" id="poetryCloseBtn" aria-label="Close poetry card">
+        &times;
+      </button>
+
+      <!-- Delicate Floral Illustration Above Poem -->
+      <svg class="poetry-card-floral" viewBox="0 0 120 34" fill="none" aria-hidden="true">
+        <path d="M10 18 C28 18, 40 12, 52 17 M110 18 C92 18, 80 12, 68 17" stroke="#C5A46D" stroke-width="1" />
+        <circle cx="60" cy="17" r="7" fill="#741B38" fill-opacity="0.16" stroke="#741B38" stroke-width="1" />
+        <path d="M60 12 C63 12, 65 15, 62 18 C59 21, 56 19, 56 16 C56 14, 58 13, 60 15" stroke="#500B22" stroke-width="0.9" fill="none" />
+        <circle cx="44" cy="16" r="2.2" fill="#D6A0A8" />
+        <circle cx="76" cy="16" r="2.2" fill="#D6A0A8" />
+      </svg>
+
+      <h3 class="poetry-feature-tag" id="poetryFeatureTag"></h3>
+      <p class="poetry-shayari-text" id="poetryShayariText"></p>
+      <div class="poetry-card-heart" aria-hidden="true">♡</div>
+    </article>
+  </div>
+
+  <!-- ========================================================================
+       PAGE THREE — A LETTER, JUST FOR YOU
+       ======================================================================== -->
+  <section id="page-three" class="page-screen" aria-label="Birthday letter">
+    <div class="p3-lace-top" aria-hidden="true"></div>
+
+    <!-- Corner Botanical Roses -->
+    <svg class="corner-art corner-art--tl" viewBox="0 0 220 220" fill="none" aria-hidden="true">
+      <path d="M12 12 C42 26, 70 52, 88 86 C64 78, 38 66, 18 44 Z" stroke="#C5A46D" stroke-width="1" fill="#741B38" fill-opacity="0.25" />
+      <circle cx="48" cy="48" r="16" fill="#741B38" fill-opacity="0.65" stroke="#D6A0A8" stroke-width="1" />
+      <path d="M48 38 C54 38, 57 44, 52 50 C47 54, 40 51, 40 45" stroke="#FFF0DC" stroke-width="0.9" stroke-opacity="0.7" fill="none" />
+    </svg>
+    <svg class="corner-art corner-art--tr" viewBox="0 0 220 220" fill="none" aria-hidden="true">
+      <path d="M12 12 C42 26, 70 52, 88 86 C64 78, 38 66, 18 44 Z" stroke="#C5A46D" stroke-width="1" fill="#741B38" fill-opacity="0.25" />
+      <circle cx="48" cy="48" r="16" fill="#741B38" fill-opacity="0.65" stroke="#D6A0A8" stroke-width="1" />
+    </svg>
+
+    <!-- Aesthetic Vintage Birthday Cake Illustration with Cherries & Candles (Bottom-Left) -->
+    <svg class="p3-cake-left" viewBox="0 0 160 180" fill="none" aria-hidden="true">
+      <!-- Candles & Soft Golden Flames -->
+      <rect x="64" y="34" width="6" height="24" rx="2" fill="#FFF0DC" stroke="#C5A46D" stroke-width="0.9" />
+      <rect x="77" y="28" width="6" height="30" rx="2" fill="#FFF0DC" stroke="#C5A46D" stroke-width="0.9" />
+      <rect x="90" y="34" width="6" height="24" rx="2" fill="#FFF0DC" stroke="#C5A46D" stroke-width="0.9" />
+      <path d="M67 22 C70 27, 70 31, 67 33 C64 31, 64 27, 67 22 Z" fill="#C5A46D" />
+      <path d="M80 15 C83 20, 83 25, 80 27 C77 25, 77 20, 80 15 Z" fill="#FFF0DC" stroke="#C5A46D" stroke-width="0.8" />
+      <path d="M93 22 C96 27, 96 31, 93 33 C90 31, 90 27, 93 22 Z" fill="#C5A46D" />
+      <!-- Top Cake Tier -->
+      <rect x="46" y="58" width="68" height="38" rx="6" fill="#FFF0DC" fill-opacity="0.92" stroke="#C5A46D" stroke-width="1.2" />
+      <path d="M46 70 Q55 78 64 70 Q73 78 80 70 Q88 78 96 70 Q105 78 114 70" stroke="#D6A0A8" stroke-width="1.5" fill="none" />
+      <!-- Cherries on Top Tier -->
+      <circle cx="56" cy="58" r="5" fill="#741B38" stroke="#FFF0DC" stroke-width="0.7" />
+      <circle cx="104" cy="58" r="5" fill="#741B38" stroke="#FFF0DC" stroke-width="0.7" />
+      <!-- Bottom Cake Tier -->
+      <rect x="28" y="96" width="104" height="46" rx="8" fill="#F7E3CA" fill-opacity="0.94" stroke="#C5A46D" stroke-width="1.3" />
+      <path d="M28 112 Q41 122 54 112 Q67 122 80 112 Q93 122 106 112 Q119 122 132 112" stroke="#741B38" stroke-width="1.4" stroke-opacity="0.6" fill="none" />
+      <circle cx="42" cy="96" r="4.8" fill="#741B38" />
+      <circle cx="80" cy="96" r="4.8" fill="#741B38" />
+      <circle cx="118" cy="96" r="4.8" fill="#741B38" />
+      <!-- Vintage Cake Pedestal Stand -->
+      <ellipse cx="80" cy="144" rx="64" ry="8" fill="#C5A46D" fill-opacity="0.35" stroke="#C5A46D" stroke-width="1.2" />
+      <path d="M70 152 L64 166 H96 L90 152 Z" fill="#C5A46D" fill-opacity="0.45" stroke="#C5A46D" stroke-width="1.1" />
+    </svg>
+
+    <!-- Second Vintage Cake Accent (Upper-Right) -->
+    <svg class="p3-cake-right" viewBox="0 0 140 150" fill="none" aria-hidden="true">
+      <rect x="67" y="24" width="6" height="24" rx="2" fill="#FFF0DC" stroke="#C5A46D" stroke-width="0.9" />
+      <path d="M70 11 C73 16, 73 21, 70 23 C67 21, 67 16, 70 11 Z" fill="#C5A46D" />
+      <rect x="34" y="48" width="72" height="52" rx="8" fill="#FFF0DC" fill-opacity="0.88" stroke="#C5A46D" stroke-width="1.2" />
+      <path d="M34 64 Q46 74 58 64 Q70 74 82 64 Q94 74 106 64" stroke="#D6A0A8" stroke-width="1.5" fill="none" />
+      <circle cx="50" cy="48" r="5" fill="#741B38" />
+      <circle cx="90" cy="48" r="5" fill="#741B38" />
+      <ellipse cx="70" cy="102" rx="48" ry="7" fill="#C5A46D" fill-opacity="0.32" stroke="#C5A46D" stroke-width="1.1" />
+    </svg>
+
+    <div class="p3-content">
+      <header class="p3-heading">
+        <h2 class="p3-heading-main">
+          Happy Birthday, <span class="p3-heading-script">Miss Jayeeta!</span> ♡
+        </h2>
+      </header>
+
+      <!-- Interactive Cream Envelope with Dark Cherry-Red Wax Heart Seal -->
+      <div class="envelope-stage" id="envelopeStage">
+        <button
+          type="button"
+          class="envelope-btn"
+          id="envelopeBtn"
+          aria-label="Open your birthday letter envelope"
+        >
+          <div class="envelope-body">
+            <!-- Rising Letter Sheet Preview -->
+            <div class="envelope-letter-peek" aria-hidden="true"></div>
+
+            <!-- Envelope Pocket Folds -->
+            <div class="envelope-pocket" aria-hidden="true"></div>
+
+            <!-- Small Rose Illustration on Envelope -->
+            <svg class="envelope-rose-deco" viewBox="0 0 60 60" fill="none" aria-hidden="true">
+              <path d="M18 44 C24 34, 30 26, 36 18" stroke="#C5A46D" stroke-width="1.2" />
+              <circle cx="36" cy="18" r="10" fill="#741B38" fill-opacity="0.85" stroke="#D6A0A8" stroke-width="0.9" />
+              <path d="M36 12 C40 12, 42 16, 39 20 C36 22, 31 20, 32 16" stroke="#FFF0DC" stroke-width="0.9" fill="none" />
+              <path d="M24 34 C16 32, 14 26, 20 24 C24 24, 26 30, 24 34 Z" fill="#500B22" fill-opacity="0.55" />
+            </svg>
+
+            <!-- Delicate Satin Ribbon Accent on Envelope -->
+            <svg class="envelope-ribbon-deco" viewBox="0 0 64 46" fill="none" aria-hidden="true">
+              <path d="M32 20 C20 8, 8 14, 14 24 C18 30, 28 26, 32 20 Z" fill="#D6A0A8" fill-opacity="0.72" stroke="#741B38" stroke-width="0.9" />
+              <path d="M32 20 C44 8, 56 14, 50 24 C46 30, 36 26, 32 20 Z" fill="#D6A0A8" fill-opacity="0.72" stroke="#741B38" stroke-width="0.9" />
+              <path d="M30 22 L20 38 M34 22 L44 38" stroke="#741B38" stroke-width="1.6" stroke-linecap="round" opacity="0.65" />
+              <circle cx="32" cy="20" r="3" fill="#C5A46D" />
+            </svg>
+
+            <!-- Unfolding Top Flap SVG -->
+            <svg class="envelope-flap" viewBox="0 0 440 168" preserveAspectRatio="none" fill="none" aria-hidden="true">
+              <path
+                d="M4 4 H436 L220 162 L4 4 Z"
+                fill="#F6E2C7"
+                stroke="#C5A46D"
+                stroke-width="1.6"
+              />
+            </svg>
+
+            <!-- Dark Cherry-Red Wax Heart Seal -->
+            <svg class="wax-seal" viewBox="0 0 70 70" fill="none" aria-hidden="true">
+              <path
+                d="M35 4 C44 3, 55 8, 61 16 C67 24, 67 37, 63 47 C59 57, 48 65, 36 66 C24 67, 13 60, 8 49 C3 38, 4 24, 11 15 C18 6, 26 5, 35 4 Z"
+                fill="#500B22"
+                stroke="#741B38"
+                stroke-width="2"
+              />
+              <circle cx="35" cy="35" r="22" stroke="#C5A46D" stroke-width="0.9" stroke-opacity="0.55" />
+              <path
+                d="M35 46.5C33.6 45.3 22 37.2 22 28.4 22 23.6 25.8 20.2 30.1 20.2c2.6 0 4.7 1.4 4.9 3.7.2-2.3 2.3-3.7 4.9-3.7 4.3 0 8.1 3.4 8.1 8.2 0 8.8-11.6 16.9-13 18.1z"
+                fill="#741B38"
+                stroke="#C5A46D"
+                stroke-width="1.1"
+              />
+            </svg>
+
+            <span class="envelope-inscription">For you, and only you.</span>
+          </div>
+        </button>
+
+        <p class="envelope-prompt">Tap to open ♡</p>
+      </div>
+
+      <!-- Revealed Textured Cream Birthday Letter -->
+      <div class="letter-wrapper" id="letterWrapper">
+        <article class="letter-paper">
+          <svg class="letter-top-ornament" viewBox="0 0 160 30" fill="none" aria-hidden="true">
+            <path d="M6 15 H60 M100 15 H154" stroke="#C5A46D" stroke-width="0.9" />
+            <path d="M80 6 L83.5 13 L91 15 L83.5 17 L80 24 L76.5 17 L69 15 L76.5 13 Z" fill="#741B38" fill-opacity="0.72" />
+            <circle cx="64" cy="15" r="2" fill="#C5A46D" />
+            <circle cx="96" cy="15" r="2" fill="#C5A46D" />
+          </svg>
+
+          <div class="letter-body" id="letterBodyContainer"></div>
+
+          <div class="letter-signature" id="letterSignatureText"></div>
+
+          <div class="letter-bottom-seal" aria-hidden="true">
+            <svg width="34" height="34" viewBox="0 0 36 36" fill="none">
+              <circle cx="18" cy="18" r="15" fill="#500B22" fill-opacity="0.12" stroke="#C5A46D" stroke-width="0.9" />
+              <path
+                d="M18 24.5C17.2 23.8 11 19.4 11 14.7 11 12.1 13 10.3 15.3 10.3c1.4 0 2.5.8 2.7 2 .2-1.2 1.3-2 2.7-2 2.3 0 4.3 1.8 4.3 4.4 0 4.7-6.2 9.1-7 9.8z"
+                fill="#741B38"
+              />
+            </svg>
+          </div>
+        </article>
+      </div>
+
+      <footer class="p3-footer">
+        <p class="p3-made-for">Made especially for you. ♡</p>
+        <button type="button" id="replayBtn" class="replay-btn">
+          Relive the little moments ↺
+        </button>
+      </footer>
+    </div>
+  </section>
+
+  <!-- ========================================================================
+       CENTRAL EDITABLE CONFIGURATION & INTERACTIVE LOGIC
+       ======================================================================== -->
+  <script>
+    /**
+     * CENTRAL CONFIGURATION — Edit photo, hotspot coordinates, poems, letter, signature, or optional music here.
+     */
+    const SITE_CONFIG = {
+      // Primary photograph filename (keep jayeeta.jpg in the same folder as index.html)
+      photoUrl: "./jayeeta.jpg",
+      fallbackPhotoUrl: "./WhatsApp Image 2026-11-27 at 3.59.45 PM.jpeg",
+
+      // 7 interactive portrait hotspots (percentage coordinates relative to the image)
+      hotspots: [
+        {
+          id: "hair",
+          label: "Your Hair",
+          x: 39,
+          y: 41,
+          text:
+            "Those sweet little strings of sugar,\n" +
+            "yes, those strings which, when they touch one's face,\n" +
+            "bring the kind of peace a man longs for after a long war, just to sleep.\n" +
+            "And yes, they carry a scent, a fragrance enough to intoxicate a man.\n" +
+            "Those sweet little strings you call your hair,\n" +
+            "even a single strand across your face is enough to make time stand still."
+        },
+        {
+          id: "eyes",
+          label: "Your Eyes",
+          x: 48,
+          y: 36,
+          text:
+            "I still remember the first time I looked into those eyes of yours,\n" +
+            "and how I kept falling, like a leaf that had forgotten the ground.\n" +
+            "When the sunlight touched them, I saw a thousand shades of brown,\n" +
+            "as though autumn had found a little home within your eyes.\n" +
+            "Never had I seen such depth wrapped in such innocence,\n" +
+            "and for a moment, even time forgot to move."
+        },
+        {
+          id: "nose",
+          label: "Your Nose",
+          x: 50.5,
+          y: 39,
+          text:
+            "Your cute little nose, the one you never quite learned to love,\n" +
+            "and I, for the life of me, could never understand why.\n" +
+            "The way it turns red like a little rose when you cry,\n" +
+            "and wrinkles ever so slightly when a sneeze finds its way.\n" +
+            "How do I tell you that the very things you wish to change\n" +
+            "are the little things I wish to kiss a thousand times?"
+        },
+        {
+          id: "moles",
+          label: "Your Moles",
+          x: 52.5,
+          y: 40.5,
+          text:
+            "I've said it before, and I'll say it again — I've seen stars in broad daylight,\n" +
+            "on summer afternoons, winter mornings, and even beneath the cloudiest skies.\n" +
+            "A little constellation rests upon your nose, your eyelids, and just above your lips,\n" +
+            "with a few wandering stars finding their home on your back and fingers.\n" +
+            "They say perfection leaves no room for more, yet every little mole of yours proves otherwise.\n" +
+            "And who says one must wait for the night to admire the stars?"
+        },
+        {
+          id: "lips",
+          label: "Your Lips",
+          x: 49.5,
+          y: 42,
+          text:
+            "Your lips, the ones resting just beneath that little mole,\n" +
+            "the ones I admire as you speak, wishing your words would never end.\n" +
+            "Even on days you decide to be a cactus (cause u dont drink water), they somehow remain just as adorable.\n" +
+            "But it's that little smile, with just a glimpse of your teeth between those lips,\n" +
+            "that holds an innocence no poet could ever put into words."
+        },
+        {
+          id: "ears",
+          label: "Your Ears",
+          x: 57.5,
+          y: 39,
+          text:
+            "I still wonder how you must have looked as a child, with those little ears sticking out, as you once told me.\n" +
+            "And now, with those golden jhumkas swaying to and fro, dancing to the rhythm of your footsteps,\n" +
+            "those cute little ears have become yet another reason to admire you.\n" +
+            "But those poor little things deserve a little kindness too, so please stop scratching them."
+        },
+        {
+          id: "you",
+          label: "You",
+          x: 62,
+          y: 50,
+          text:
+            "I've spent all these words admiring your eyes, your nose, your hair, and every little feature of yours,\n" +
+            "but it would be unfair to stop there,\n" +
+            "for they merely complement the beauty of who you truly are."
+        }
+      ],
+
+      // Complete Birthday Letter (19 paragraphs, exact wording and formatting preserved)
+      letterParagraphs: [
+        "Hello, Miss Jayeeta Dhali,",
+        "I don't know how many names I've called you by now, but at this point, I think you're just a cat. A rather peculiar one, though.",
+        "I still remember meeting you, thinking you were a quiet little girl, only to discover a woman who could be cute, bold, mature, and sassy, all in her own beautiful ways.",
+        "It doesn't matter what life gives you; you'll somehow manage to make chicken kosha out of it. And if the chicken comes shredded, you'll probably make chicken soup. Whether it's in small pieces or big ones... Wait, what the fuck am I even talking about?",
+        "What I mean is, no matter what life throws at you, you somehow find a way to sail through it. And that's what makes you, you.",
+        "From the things you've told me, in those moments when you've allowed yourself to lower your shields, I know life hasn't always been gentle with you. Yet, through every storm you've sailed, you've somehow managed to keep your heart gentle. And I think there's something incredibly beautiful about that.",
+        "The way you care for people, the maturity with which you face things, your kindness, your boldness, your ambitions, and your willingness to keep going, even when things aren't going your way — these are the things I admire about you.",
+        "What amazes me even more is your willingness to help people, regardless of how they might have treated you. The world hasn't always been kind to you, yet you haven't allowed it to take away your kindness. Just remember, though, that the heart which cares for everyone deserves to be cared for, too.",
+        "And when I call you <em>kiddo</em>, it's because I've seen you slowly put down your armour and allow yourself to be that little girl who doesn't always have to be strong. Perhaps knowing that my presence allows you to forget the weight of the world, even for a little while, is one of the most beautiful feelings I've ever known.",
+        "And perhaps there is a little Pisces in everything you do — the depth with which you feel, the tenderness with which you love, and the little world of dreams you carry within yourself. You feel things deeply, and although that might sometimes make life harder, it also allows you to experience its beauty in ways that others might never understand. Never mistake that softness for weakness.",
+        "You are beautiful, Jayeeta. Not merely for what the eyes can see, but for everything the eyes could never see enough of. And as much as I adore the way you look, it is the person you are that I find myself falling for, over and over again.",
+        "I don't know what the future holds for us. But irrespective of where life takes us, what I know of you, and what I admire about you, will always remain something precious to me.",
+        "And you know what, Jayeeta? On days when life feels a little too heavy, close your eyes and think of all the things you've already sailed through. Think of all those moments when you thought you couldn't, but somehow, you did. Be proud of that little girl who has come this far.",
+        "Not every storm needs to be fought. Not every battle needs to be won. Sometimes, you can simply rest, breathe, and allow life to happen. You deserve a life where happiness isn't merely a little break between two struggles.",
+        "As you step into this new chapter, I hope life becomes a little kinder to you. I hope your ambitions find their wings, your efforts find their rewards, and your heart finds the peace it deserves. I hope you laugh a little louder, worry a little less, love without fear, and never lose that beautiful madness that makes you who you are.",
+        "May your future be as beautiful as the heart with which you've faced your past.",
+        "<strong>Happy 24th birthday, Jayeeta.</strong>",
+        "No matter how old you grow, you'll always be my Tharki Bewdi.",
+        "With all the love in the world,"
+      ],
+
+      // Signature at bottom of letter
+      signature: "Yours,\nFattu Mia",
+
+      // Optional background music path (stays hidden until populated, e.g., "./song.mp3")
+      musicUrl: ""
+    };
+
+    /* ==========================================================================
+       APPLICATION STATE & DOM REFERENCES
+       ========================================================================== */
+    (function () {
+      const state = {
+        currentPage: 1,
+        discoveredIds: new Set(),
+        allDiscoveredTriggered: false,
+        envelopeOpened: false,
+        isZoomed: false,
+        isTransitioning: false,
+        audio: null,
+        isMusicPlaying: false
+      };
+
+      const pages = {
+        1: document.getElementById("page-one"),
+        2: document.getElementById("page-two"),
+        3: document.getElementById("page-three")
+      };
+
+      const portraitContainer = document.getElementById("portraitContainer");
+      const hotspotLayer = document.getElementById("hotspotLayer");
+      const progressIndicator = document.getElementById("progressIndicator");
+      const completionReveal = document.getElementById("completionReveal");
+      const discreetSkipBtn = document.getElementById("discreetSkipBtn");
+      const toPageThreeBtn = document.getElementById("toPageThreeBtn");
+
+      const photoViewport = document.getElementById("photoViewport");
+      const zoomToggleBtn = document.getElementById("zoomToggleBtn");
+      const zoomToggleText = document.getElementById("zoomToggleText");
+      const zoomPlusVert = document.getElementById("zoomPlusVert");
+
+      const poetryBackdrop = document.getElementById("poetryBackdrop");
+      const poetryCloseBtn = document.getElementById("poetryCloseBtn");
+      const poetryFeatureTag = document.getElementById("poetryFeatureTag");
+      const poetryShayariText = document.getElementById("poetryShayariText");
+
+      const envelopeStage = document.getElementById("envelopeStage");
+      const envelopeBtn = document.getElementById("envelopeBtn");
+      const letterWrapper = document.getElementById("letterWrapper");
+      const letterBodyContainer = document.getElementById("letterBodyContainer");
+      const letterSignatureText = document.getElementById("letterSignatureText");
+      const replayBtn = document.getElementById("replayBtn");
+
+      const musicToggleBtn = document.getElementById("musicToggleBtn");
+      const musicToggleLabel = document.getElementById("musicToggleLabel");
+
+      const ambientLayer = document.getElementById("ambientLayer");
+      const celebrationLayer = document.getElementById("celebrationLayer");
+
+      /* ========================================================================
+         1. AMBIENT FLOATING ROSE PETALS & GOLDEN SPARKLES
+         ======================================================================== */
+      function initAmbientElements() {
+        const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        if (prefersReduced) return;
+
+        const petalCount = window.innerWidth < 600 ? 7 : 12;
+        for (let i = 0; i < petalCount; i++) {
+          const petal = document.createElement("div");
+          petal.className = "floating-petal";
+          petal.style.left = `${Math.random() * 96}%`;
+          petal.style.setProperty("--dur", `${14 + Math.random() * 12}s`);
+          petal.style.setProperty("--delay", `${-Math.random() * 18}s`);
+          petal.style.setProperty("--sway", `${(Math.random() - 0.5) * 90}px`);
+          petal.style.setProperty("--max-op", `${0.25 + Math.random() * 0.3}`);
+          const size = 12 + Math.random() * 10;
+          const color = i % 3 === 0 ? "#D6A0A8" : "#741B38";
+          petal.innerHTML = `<svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="none"><path d="M12 2 C18 6, 20 15, 12 22 C4 15, 6 6, 12 2 Z" fill="${color}" fill-opacity="0.78" stroke="#C5A46D" stroke-width="0.5"/></svg>`;
+          ambientLayer.appendChild(petal);
+        }
+
+        const sparkleCount = window.innerWidth < 600 ? 10 : 18;
+        for (let i = 0; i < sparkleCount; i++) {
+          const sparkle = document.createElement("div");
+          sparkle.className = "floating-sparkle";
+          sparkle.style.left = `${4 + Math.random() * 92}%`;
+          sparkle.style.top = `${6 + Math.random() * 88}%`;
+          sparkle.style.setProperty("--size", `${6 + Math.random() * 6}px`);
+          sparkle.style.setProperty("--dur", `${5 + Math.random() * 6}s`);
+          sparkle.style.setProperty("--delay", `${-Math.random() * 8}s`);
+          sparkle.innerHTML = `<svg viewBox="0 0 16 16" fill="none"><path d="M8 0 L9.4 6.6 L16 8 L9.4 9.4 L8 16 L6.6 9.4 L0 8 L6.6 6.6 Z" fill="#C5A46D"/></svg>`;
+          ambientLayer.appendChild(sparkle);
+        }
+      }
+
+      /* ========================================================================
+         2. CINEMATIC PAGE NAVIGATION
+         ======================================================================== */
+      function goToPage(targetNum) {
+        if (state.isTransitioning || targetNum === state.currentPage) return;
+        state.isTransitioning = true;
+
+        const currentEl = pages[state.currentPage];
+        const nextEl = pages[targetNum];
+
+        currentEl.classList.remove("is-visible");
+
+        setTimeout(() => {
+          currentEl.classList.remove("is-active");
+          nextEl.classList.add("is-active");
+          window.scrollTo({ top: 0, behavior: "instant" });
+
+          requestAnimationFrame(() => {
+            requestAnimationFrame(() => {
+              nextEl.classList.add("is-visible");
+              state.currentPage = targetNum;
+              state.isTransitioning = false;
+            });
+          });
+        }, 620);
+      }
+
+      /* ========================================================================
+         3. PAGE ONE INTERACTION (CLICK / TAP ANYWHERE)
+         ======================================================================== */
+      pages[1].addEventListener("click", (event) => {
+        if (event.target.closest("#musicToggleBtn")) return;
+        goToPage(2);
+      });
+
+      pages[1].addEventListener("keydown", (event) => {
+        if (event.key === "Enter" || event.key === " ") {
+          event.preventDefault();
+          goToPage(2);
+        }
+      });
+
+      /* ========================================================================
+         4. PAGE TWO — PORTRAIT & LOCAL PREVIEW FALLBACK
+         ======================================================================== */
+      function buildPlaceholderPortraitMarkup() {
+        return `
+          <div class="portrait-placeholder" role="img" aria-label="Vintage botanical portrait placeholder for Jayeeta's original full-body photograph">
+            <svg viewBox="0 0 600 800" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M52 764 V210 C52 94, 164 38, 300 38 C436 38, 548 94, 548 210 V764 Z" stroke="#C5A46D" stroke-width="1.3" stroke-opacity="0.36" fill="rgba(255, 240, 220, 0.03)" />
+              <path d="M68 748 V214 C68 108, 172 54, 300 54 C428 54, 532 108, 532 214 V748 Z" stroke="#D6A0A8" stroke-width="0.8" stroke-dasharray="4 6" stroke-opacity="0.32" />
+              <path d="M210 264 C202 204, 242 162, 300 162 C358 162, 398 204, 390 264 C398 320, 408 370, 388 416 L212 416 C192 370, 202 320, 210 264 Z" fill="#22050D" stroke="#C5A46D" stroke-width="1.2" stroke-opacity="0.52" />
+              <path d="M274 348 L272 384 C234 392, 198 410, 184 452 C170 494, 180 564, 198 616 C180 676, 162 726, 156 764 L444 764 C438 726, 420 676, 402 616 C420 564, 430 494, 416 452 C402 410, 366 392, 328 384 L326 348 Z" fill="#460D1F" stroke="#C5A46D" stroke-width="1.2" stroke-opacity="0.5" />
+              <path d="M248 242 C248 206, 270 194, 300 194 C330 194, 352 206, 352 242 C352 292, 334 352, 300 356 C266 352, 248 292, 248 242 Z" fill="#5D162C" stroke="#D6A0A8" stroke-width="1.2" stroke-opacity="0.68" />
+              <path d="M266 284 Q278 278 290 284 Q278 289 266 284 Z" stroke="#FFF0DC" stroke-width="1.2" stroke-opacity="0.72" fill="none" />
+              <path d="M310 284 Q322 278 334 284 Q322 289 310 284 Z" stroke="#FFF0DC" stroke-width="1.2" stroke-opacity="0.72" fill="none" />
+              <path d="M298 288 C297 302, 295 310, 295 315 C298 318, 303 318, 306 315" stroke="#FFF0DC" stroke-width="1.1" stroke-opacity="0.68" fill="none" stroke-linecap="round" />
+              <path d="M284 334 Q300 342 316 334" stroke="#D6A0A8" stroke-width="1.4" fill="none" stroke-linecap="round" />
+            </svg>
+            <div class="placeholder-caption">
+              <span>Keep <strong>jayeeta.jpg</strong> in the same folder as this file, or preview it right now:</span>
+              <label class="placeholder-upload-btn">
+                Choose local photo
+                <input type="file" id="localPhotoInput" accept="image/*" hidden />
+              </label>
+            </div>
+          </div>
+        `;
+      }
+
+      function showPortraitFallback() {
+        portraitContainer.innerHTML = buildPlaceholderPortraitMarkup();
+        const localInput = document.getElementById("localPhotoInput");
+        if (localInput) {
+          localInput.addEventListener("change", (event) => {
+            const file = event.target.files && event.target.files[0];
+            if (!file) return;
+            const objectUrl = URL.createObjectURL(file);
+            mountPortraitImage(objectUrl, null);
+          });
+        }
+      }
+
+      function mountPortraitImage(src, nextFallbackSrc) {
+        const img = document.createElement("img");
+        img.src = src;
+        img.alt = "Portrait of Jayeeta Dhali";
+        img.className = "portrait-image";
+        img.draggable = false;
+
+        img.onerror = () => {
+          if (nextFallbackSrc) {
+            mountPortraitImage(nextFallbackSrc, null);
+          } else {
+            showPortraitFallback();
+          }
+        };
+
+        portraitContainer.innerHTML = "";
+        portraitContainer.appendChild(img);
+      }
+
+      function renderPortrait() {
+        const primaryUrl = (SITE_CONFIG.photoUrl || "").trim();
+        const secondaryUrl = (SITE_CONFIG.fallbackPhotoUrl || "").trim();
+
+        if (!primaryUrl && !secondaryUrl) {
+          showPortraitFallback();
+          return;
+        }
+
+        mountPortraitImage(primaryUrl || secondaryUrl, primaryUrl && secondaryUrl ? secondaryUrl : null);
+      }
+
+      /* ========================================================================
+         5. INTERACTIVE HOTSPOTS & POETRY CARD MODAL
+         ======================================================================== */
+      function renderHotspots() {
+        hotspotLayer.innerHTML = "";
+
+        SITE_CONFIG.hotspots.forEach((spot) => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "hotspot-btn";
+          btn.dataset.hotspotId = spot.id;
+          btn.style.left = `${spot.x}%`;
+          btn.style.top = `${spot.y}%`;
+          btn.setAttribute("aria-label", `Reveal poetry for ${spot.label}`);
+
+          if (state.discoveredIds.has(spot.id)) {
+            btn.classList.add("is-discovered");
+          }
+
+          btn.innerHTML = `
+            <span class="hotspot-core" aria-hidden="true"></span>
+            <svg class="hotspot-heart" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path
+                d="M12 20.6C11.1 19.8 3.4 14.4 3.4 8.5 3.4 5.4 5.9 3 8.8 3c1.7 0 3.2 1 3.2 2.6C12 4 13.5 3 15.2 3c2.9 0 5.4 2.4 5.4 5.5 0 5.9-7.7 11.3-8.6 12.1z"
+                fill="#A83254"
+                stroke="#FFF0DC"
+                stroke-width="1.35"
+              />
+            </svg>
+          `;
+
+          btn.addEventListener("click", (event) => {
+            event.stopPropagation();
+            openPoetryCard(spot, btn);
+          });
+
+          hotspotLayer.appendChild(btn);
+        });
+      }
+
+      function updateDiscoveryProgress() {
+        const count = state.discoveredIds.size;
+        const total = SITE_CONFIG.hotspots.length;
+        progressIndicator.textContent = `${count} of ${total} little things discovered ♡`;
+
+        if (count >= total && !state.allDiscoveredTriggered) {
+          state.allDiscoveredTriggered = true;
+          discreetSkipBtn.classList.add("is-hidden");
+          completionReveal.classList.add("is-shown");
+
+          requestAnimationFrame(() => {
+            requestAnimationFrame(() => {
+              completionReveal.classList.add("is-visible");
+            });
+          });
+        }
+      }
+
+      function openPoetryCard(spot, triggerBtn) {
+        if (!state.discoveredIds.has(spot.id)) {
+          state.discoveredIds.add(spot.id);
+          triggerBtn.classList.add("is-discovered");
+          updateDiscoveryProgress();
+        }
+
+        poetryFeatureTag.textContent = spot.label;
+        poetryShayariText.textContent = spot.text;
+
+        poetryBackdrop.classList.add("is-open");
+        poetryBackdrop.setAttribute("aria-hidden", "false");
+        poetryCloseBtn.focus();
+      }
+
+      function closePoetryCard() {
+        poetryBackdrop.classList.remove("is-open");
+        poetryBackdrop.setAttribute("aria-hidden", "true");
+      }
+
+      poetryCloseBtn.addEventListener("click", closePoetryCard);
+
+      poetryBackdrop.addEventListener("click", (event) => {
+        if (event.target === poetryBackdrop) {
+          closePoetryCard();
+        }
+      });
+
+      document.addEventListener("keydown", (event) => {
+        if (event.key === "Escape" && poetryBackdrop.classList.contains("is-open")) {
+          closePoetryCard();
+        }
+      });
+
+      /* Discreet Zoom Toggle for Comfortable Mobile Tapping */
+      zoomToggleBtn.addEventListener("click", () => {
+        state.isZoomed = !state.isZoomed;
+        photoViewport.classList.toggle("is-zoomed", state.isZoomed);
+        zoomToggleBtn.setAttribute("aria-pressed", String(state.isZoomed));
+        zoomToggleText.textContent = state.isZoomed ? "Reset view" : "Zoom in";
+        zoomPlusVert.style.display = state.isZoomed ? "none" : "block";
+
+        if (state.isZoomed) {
+          setTimeout(() => {
+            const maxScrollLeft = photoViewport.scrollWidth - photoViewport.clientWidth;
+            const targetTop = Math.max(0, photoViewport.scrollHeight * 0.39 - photoViewport.clientHeight * 0.45);
+            photoViewport.scrollTo({
+              left: maxScrollLeft * 0.5,
+              top: targetTop,
+              behavior: "smooth"
+            });
+          }, 120);
+        } else {
+          photoViewport.scrollTo({ left: 0, top: 0, behavior: "smooth" });
+        }
+      });
+
+      discreetSkipBtn.addEventListener("click", () => goToPage(3));
+      toPageThreeBtn.addEventListener("click", () => goToPage(3));
+
+      /* ========================================================================
+         6. PAGE THREE — INTERACTIVE ENVELOPE, LETTER & SOFT CELEBRATION
+         ======================================================================== */
+      function populateLetter() {
+        letterBodyContainer.innerHTML = SITE_CONFIG.letterParagraphs
+          .map((paragraph) => `<p>${paragraph}</p>`)
+          .join("");
+        letterSignatureText.textContent = SITE_CONFIG.signature;
+      }
+
+      function launchSoftCelebration() {
+        const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        if (prefersReduced) return;
+
+        celebrationLayer.innerHTML = "";
+        const total = window.innerWidth < 600 ? 22 : 34;
+
+        for (let i = 0; i < total; i++) {
+          const item = document.createElement("div");
+          item.className = "celebration-particle";
+          item.style.left = `${4 + Math.random() * 92}%`;
+          item.style.setProperty("--dur", `${5.5 + Math.random() * 5.5}s`);
+          item.style.setProperty("--delay", `${Math.random() * 2.2}s`);
+          item.style.setProperty("--dx", `${(Math.random() - 0.5) * 110}px`);
+          item.style.setProperty("--rot", `${(Math.random() - 0.5) * 320}deg`);
+
+          const type = i % 3;
+          if (type === 0) {
+            const size = 12 + Math.random() * 7;
+            item.innerHTML = `<svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="none"><path d="M12 20.5C11.1 19.7 3.5 14.3 3.5 8.5 3.5 5.4 5.9 3 8.8 3c1.7 0 3.2 1 3.2 2.6C12 4 13.5 3 15.2 3c2.9 0 5.3 2.4 5.3 5.5 0 5.8-7.6 11.2-8.5 12z" fill="#D6A0A8" fill-opacity="0.82"/></svg>`;
+          } else if (type === 1) {
+            const size = 14 + Math.random() * 8;
+            item.innerHTML = `<svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="none"><path d="M12 2 C18 6, 20 15, 12 22 C4 15, 6 6, 12 2 Z" fill="#741B38" fill-opacity="0.82" stroke="#C5A46D" stroke-width="0.6"/></svg>`;
+          } else {
+            const size = 10 + Math.random() * 6;
+            item.innerHTML = `<svg width="${size}" height="${size}" viewBox="0 0 16 16" fill="none"><path d="M8 0 L9.5 6.5 L16 8 L9.5 9.5 L8 16 L6.5 9.5 L0 8 L6.5 6.5 Z" fill="#C5A46D"/></svg>`;
+          }
+
+          celebrationLayer.appendChild(item);
+        }
+      }
+
+      envelopeBtn.addEventListener("click", () => {
+        if (state.envelopeOpened) return;
+        state.envelopeOpened = true;
+
+        envelopeBtn.classList.add("is-opening");
+
+        setTimeout(() => {
+          envelopeStage.classList.add("is-minimized");
+          letterWrapper.classList.add("is-shown");
+
+          requestAnimationFrame(() => {
+            requestAnimationFrame(() => {
+              letterWrapper.classList.add("is-visible");
+              launchSoftCelebration();
+            });
+          });
+        }, 1180);
+      });
+
+      /* Replay Option: Return Smoothly to Page One (Preserving Discovery Progress) */
+      replayBtn.addEventListener("click", () => {
+        goToPage(1);
+      });
+
+      /* ========================================================================
+         7. OPTIONAL BACKGROUND MUSIC (ONLY ACTIVATED IF SITE_CONFIG.musicUrl IS SET)
+         ======================================================================== */
+      function initOptionalMusic() {
+        const musicUrl = (SITE_CONFIG.musicUrl || "").trim();
+        if (!musicUrl) return;
+
+        try {
+          const audio = new Audio(musicUrl);
+          audio.loop = true;
+          audio.volume = 0.35;
+          audio.preload = "none";
+          state.audio = audio;
+
+          musicToggleBtn.classList.add("is-available");
+
+          musicToggleBtn.addEventListener("click", async (event) => {
+            event.stopPropagation();
+            if (!state.audio) return;
+
+            try {
+              if (state.isMusicPlaying) {
+                state.audio.pause();
+                state.isMusicPlaying = false;
+                musicToggleBtn.classList.remove("is-playing");
+                musicToggleBtn.setAttribute("aria-pressed", "false");
+                musicToggleLabel.textContent = "Play music";
+              } else {
+                await state.audio.play();
+                state.isMusicPlaying = true;
+                musicToggleBtn.classList.add("is-playing");
+                musicToggleBtn.setAttribute("aria-pressed", "true");
+                musicToggleLabel.textContent = "Pause music";
+              }
+            } catch (err) {
+              state.isMusicPlaying = false;
+              musicToggleBtn.classList.remove("is-playing");
+              musicToggleLabel.textContent = "Play music";
+            }
+          });
+        } catch (err) {
+          // Silently ignore if audio cannot be initialized
+        }
+      }
+
+      /* ========================================================================
+         INITIALISE EVERYTHING
+         ======================================================================== */
+      initAmbientElements();
+      renderPortrait();
+      renderHotspots();
+      updateDiscoveryProgress();
+      populateLetter();
+      initOptionalMusic();
+    })();
+  </script>
+</body>
+</html>
